@@ -1,0 +1,50 @@
+{
+ "ukuran": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "bpm": 124.5,
+ "bar_awal": 1.31,
+ "potongan": [
+  {
+   "klip": "klip/K1.mp4",
+   "mulai": 0.3,
+   "akhir": 3.6,
+   "sampai_bar": 1
+  },
+  {
+   "klip": "klip/K2.mp4",
+   "mulai": 0.0,
+   "akhir": 6.0,
+   "sampai_bar": 4,
+   "geser": -0.33,
+   "transisi": "cahaya"
+  },
+  {
+   "klip": "klip/K3.mp4",
+   "mulai": 0.0,
+   "akhir": 8.0,
+   "sampai_bar": 7,
+   "transisi": "hentak"
+  },
+  {
+   "klip": "klip/K4.mp4",
+   "mulai": 0.0,
+   "akhir": 8.0,
+   "sampai_bar": 11,
+   "transisi": "larut",
+   "larut": 0.5
+  }
+ ],
+ "kilat": [
+  9.0
+ ],
+ "judul": {
+  "teks": "MODERN TROPICAL 12X20",
+  "mulai": 0.0,
+  "sampai": 3.2,
+  "y": 0.2
+ },
+ "label": "Visualisasi AI"
+}
