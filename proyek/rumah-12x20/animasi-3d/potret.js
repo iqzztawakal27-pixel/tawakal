@@ -1,0 +1,2 @@
+const{chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('http://127.0.0.1:8123/potret.html?w=2160');await p.waitForFunction('window.siap');
+for(const w of[0,1])fs.writeFileSync('pt'+w+'.png',Buffer.from((await p.evaluate(w=>potret('K1',1.75,w),w)).split(',')[1],'base64'));await b.close()})()

@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:Anton;src:url(aset/anton-latin-400-normal.woff2)}
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#0b3b46;font-family:Anton}
+.bg{position:absolute;inset:0;background:radial-gradient(760px 700px at 50% 52%,#1f8a8c 0,#11606a 48%,#0a3640 100%)}
+svg,.s{position:absolute;left:0;top:0}
+.n{position:absolute;left:0;width:1080px;text-align:center;color:#ffc42e;font-size:560px;line-height:1;top:400px;white-space:nowrap;transform-origin:50% 0}
+.n i{font-style:normal;font-size:.7em;color:#fff3dc;margin:0 .02em;position:relative;top:-.13em}
+.a{position:absolute;left:62px;right:62px;top:272px;white-space:nowrap;color:#fff3dc;font-size:104px;line-height:1;text-align:center;letter-spacing:.075em;margin-right:-.075em}
+.s{width:1274px;left:-90px;top:-50px}
+</style><div class=bg></div><svg id=g width=1080 height=1920></svg><div class=a>MODERN TROPICAL</div><div class=n>12<i>×</i>20</div>
+<img class=s src=aset/subjek.png style="filter:drop-shadow(0 26px 34px rgba(2,22,28,.55))">
+<script>(async()=>{const k=await(await fetch('aset/keping.json')).json();let s='';for(let i=0;i<=1080;i+=60)s+=`<path d="M${i} 0V1920" stroke="#bff" stroke-opacity="${i%300?.05:.11}" />`;for(let i=0;i<=1920;i+=60)s+=`<path d="M0 ${i}H1080" stroke="#bff" stroke-opacity="${i%300?.05:.11}"/>`;
+const rd=(p,e)=>{if(p.length<3)return p;const[a,b]=[p[0],p[p.length-1]],L=Math.hypot(b[0]-a[0],b[1]-a[1])||1e-6;let m=0,j=0;p.forEach((q,i)=>{const d=L<1e-3?Math.hypot(q[0]-a[0],q[1]-a[1]):Math.abs((b[0]-a[0])*(a[1]-q[1])-(a[0]-q[0])*(b[1]-a[1]))/L;if(d>m){m=d;j=i}});return m<e?[a,b]:[...rd(p.slice(0,j+1),e).slice(0,-1),...rd(p.slice(j),e)]};const sd=p=>{const h=p.length>>1;return[...rd(p.slice(0,h+1),2.6).slice(0,-1),...rd([...p.slice(h),p[0]],2.6).slice(0,-1)]};
+s+='<g transform="translate(540 1500) scale(1.95) translate(-345 -864)">'+k.filter(q=>!['bilah','batu'].includes(q.n)).map(q=>[q.p,...q.h].map(p=>`<path d="M${sd(p).map(v=>v.join(' ')).join('L')}Z" fill="none" stroke="#c9fffb" stroke-opacity=".26" stroke-width="1.2" stroke-linejoin="round"/>`).join('')).join('')+'</g>';g.innerHTML=s;
+// rapatkan angka dan judul ke lebar yang sama
+await document.fonts.ready;const pas=(e,w)=>{const r=document.createRange();r.selectNodeContents(e);const x=r.getBoundingClientRect().width;e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*w/x+'px'};pas(document.querySelector('.n'),964);pas(document.querySelector('.a'),964+9);
+const n=document.querySelector('.n'),fs=parseFloat(getComputedStyle(n).fontSize),cv=document.createElement('canvas').getContext('2d');cv.font=fs+'px Anton';const m=cv.measureText('12');const S=1.3;n.style.lineHeight=1;n.style.transform=`scaleY(${S})`;
+const asc=(fs-(m.fontBoundingBoxAscent+m.fontBoundingBoxDescent))/2+m.fontBoundingBoxAscent-m.actualBoundingBoxAscent;n.style.top=418-asc*S+'px';
+await Promise.all([...document.images].map(i=>i.decode()));window.siap=1})()</script>
