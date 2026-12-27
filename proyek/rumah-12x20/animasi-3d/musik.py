@@ -26,14 +26,22 @@ for b in range(-1,11):
   if b>=0:
     for k in range(8): add(t0+k*BT/2,nada(hz(c[[0,2,1,3,2,1,3,2][k]]+12),.5,4,.004,6),.05,(k%3-1)*.4)
 def des(d,a,b):t=T(d);x=rng.normal(size=len(t));y=F(x,a,b);return y*np.sin(np.pi*t/d)**2
-add(3.6,des(.6,500,3500),.3);t=T(.18);add(4.61,(np.sin(2*np.pi*95*t)+.5*F(rng.normal(size=len(t)),700))*np.exp(-28*t),.5);add(2.9,des(.7,500,4000),.35);add(6.85,des(.8,400,5000),.6);add(7.4,des(1.5,250,1800),.25)
+add(3.6,des(.6,500,3500),.3);t=T(.18);add(4.55,(np.sin(2*np.pi*95*t)+.5*F(rng.normal(size=len(t)),700))*np.exp(-28*t),.5);add(2.9,des(.7,500,4000),.35);add(7.55,des(.62,400,5000),.7);add(7.95,des(1.1,250,1800),.28)
 IM=b0+4*bar; t=T(2.2)
 add(IM,np.sin(2*np.pi*(34*t+(90/9)*(1-np.exp(-9*t))))*np.exp(-2.4*t),.95);add(IM,F(rng.normal(size=len(t)),1800)*np.exp(-4*t),.8);add(IM+.05,F(rng.normal(size=len(t)),3000,9000)*np.exp(-6*t),.12)
 import json
-for i in range(46):
-  x=IM+1.3+i*(2.25/46)+rng.random()*.03;t=T(.09);add(x,(F(rng.normal(size=len(t)),1500,5000)+.35*np.sin(2*np.pi*rng.uniform(500,1500)*t))*np.exp(-45*t),.16,rng.uniform(-.6,.6))
+W=lambda k:IM+(k-.456)*3*bar/(8-.456) # waktu klip K3 -> waktu video
+def tik(x,g,f=1):
+  t=T(.09);add(x,(F(rng.normal(size=len(t)),1500,5000)+.35*np.sin(2*np.pi*rng.uniform(400,1300)*f*t))*np.exp(-45*t),g,rng.uniform(-.6,.6))
+for i in range(38): tik(IM+.55+rng.random()**.7*1.0,.05+.1*rng.random()) # serpihan jatuh
+add(W(1.55),des(1.0,2500,8000),.12)
+for i in range(4): add(W(1.6+.12*i),nada(hz(76+[0,3,7,12][i]),.6,3,.004,5),.04)
+for k,g in((2.34,.35),(2.97,.6),(3.30,.4),(3.60,.65),(4.02,.4),(4.23,.5),(4.60,.3),(4.86,.5)): # bagian rumah mendarat
+  t=T(.35);add(W(k),np.sin(2*np.pi*(55*t+(50/22)*(1-np.exp(-22*t))))*np.exp(-13*t)+.6*F(rng.normal(size=len(t)),1300)*np.exp(-26*t),g);add(W(k)-.28,des(.3,500,3000),.14)
+for i in range(24): tik(W(2.95+.62*i/24),.12)
+for i in range(10): tik(W(4.26+.045*i),.15,.6)
 t=T(1.0);R=b0+6*bar;add(R,np.sin(2*np.pi*(42*t+(70/14)*(1-np.exp(-14*t))))*np.exp(-5*t),.75);add(R,F(rng.normal(size=len(t)),1500)*np.exp(-11*t),.5)
-K4=b0+7*bar;sk=4*bar/8;add(K4,des(2.4,300,2500),.22)
+K4=b0+6.5*bar;sk=4.5*bar/8;add(K4,des(2.4,300,2500),.22)
 for x in(2.95,3.3,3.65,3.95,4.15,4.4,4.7,5.0,5.15):
   t=T(.03);add(K4+x*sk,F(rng.normal(size=len(t)),2000,7000)*np.exp(-160*t),.5);add(K4+x*sk,nada(hz(84+int(x*2)%5),.7,3,.003,6),.045)
 o=o[:N];e=np.ones(N);e[-S:]=np.linspace(1,0,S)**1.3;o*=e[:,None];o=np.tanh(o*1.1);o/=abs(o).max()*1.06

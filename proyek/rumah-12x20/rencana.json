@@ -18,15 +18,14 @@
    "mulai": 0.0,
    "akhir": 6.0,
    "sampai_bar": 4,
-   "geser": -0.33,
    "transisi": "cahaya"
   },
   {
    "klip": "klip/K3.mp4",
-   "mulai": 0.0,
-   "akhir": 8.0,
-   "sampai_bar": 7,
-   "transisi": "hentak"
+   "mulai": 0.456,
+   "akhir": 6.743,
+   "sampai_bar": 6.5,
+   "transisi": "potong"
   },
   {
    "klip": "klip/K4.mp4",
@@ -38,7 +37,7 @@
   }
  ],
  "kilat": [
-  9.0
+  9.03
  ],
  "judul": {
   "teks": "MODERN TROPICAL 12X20",
