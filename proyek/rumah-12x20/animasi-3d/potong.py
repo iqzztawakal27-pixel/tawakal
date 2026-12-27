@@ -86,8 +86,8 @@ def persp(yaw,w,h,fpx,cx,cy):
   lon=np.arctan2(X,1)+np.radians(yaw);la=np.arctan2(Y,np.sqrt(1+X*X))
   return cv2.remap(P,((lon/(2*np.pi)+.5)%1*pw).astype(np.float32),((.5-la/np.pi)*ph).astype(np.float32),cv2.INTER_AREA if fpx<800 else cv2.INTER_CUBIC,borderMode=cv2.BORDER_WRAP)
 for y in(-20,20,60,100): cv2.imwrite(f'lat{y}.jpg',cv2.resize(persp(y,1080,1920,1650,540,1155),(360,640)))
-L=persp(58,1400,2300,1650,700,1300).astype(np.float32)/255
-yy2=np.mgrid[:2300,:1400][0].astype(np.float32);lg=np.clip((1330-yy2)/160,0,1)[...,None]
+L=persp(58,2000,2600,1650,1000,1400).astype(np.float32)/255
+yy2=np.mgrid[:2600,:2000][0].astype(np.float32);lg=np.clip((1430-yy2)/160,0,1)[...,None]
 L=np.clip(L**(1.05+.95*lg)*(1.25-.38*lg),0,1);gr=L.mean(2,keepdims=True);L=np.clip(gr+(L-gr)*1.45,0,1)*255
 cv2.imwrite('aset/lahan.jpg',L.astype(np.uint8));cv2.imwrite('aset/lahan_blur.jpg',cv2.GaussianBlur(L,(0,0),12).astype(np.uint8))
 warna=np.zeros_like(G)

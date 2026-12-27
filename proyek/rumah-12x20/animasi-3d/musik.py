@@ -26,7 +26,7 @@ for b in range(-1,11):
   if b>=0:
     for k in range(8): add(t0+k*BT/2,nada(hz(c[[0,2,1,3,2,1,3,2][k]]+12),.5,4,.004,6),.05,(k%3-1)*.4)
 def des(d,a,b):t=T(d);x=rng.normal(size=len(t));y=F(x,a,b);return y*np.sin(np.pi*t/d)**2
-add(2.9,des(.7,500,4000),.35);add(6.85,des(.8,400,5000),.6);add(7.4,des(1.5,250,1800),.25)
+add(3.6,des(.6,500,3500),.3);t=T(.18);add(4.61,(np.sin(2*np.pi*95*t)+.5*F(rng.normal(size=len(t)),700))*np.exp(-28*t),.5);add(2.9,des(.7,500,4000),.35);add(6.85,des(.8,400,5000),.6);add(7.4,des(1.5,250,1800),.25)
 IM=b0+4*bar; t=T(2.2)
 add(IM,np.sin(2*np.pi*(34*t+(90/9)*(1-np.exp(-9*t))))*np.exp(-2.4*t),.95);add(IM,F(rng.normal(size=len(t)),1800)*np.exp(-4*t),.8);add(IM+.05,F(rng.normal(size=len(t)),3000,9000)*np.exp(-6*t),.12)
 import json
